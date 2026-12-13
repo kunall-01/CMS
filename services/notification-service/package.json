@@ -1,0 +1,31 @@
+{
+  "name": "@standup/notification-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "migrate": "tsx src/scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@standup/shared": "*",
+    "@hono/node-server": "^2.1.11",
+    "hono": "~4.13.26",
+    "zod": "^4.6.7",
+    "@hono/zod-openapi": "^1.6.4",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.41.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.44.0",
+    "nodemailer": "^10.6.6",
+    "react-email": "~6.11.20"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.0",
+    "@types/nodemailer": "^7.0.0"
+  }
+}

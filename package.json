@@ -1,0 +1,28 @@
+{
+  "name": "standup",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "StandUp - scrum task manager (Hono gateway + services, React CMS, Flutter app)",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/cms"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "migrate": "npm run migrate -w services/auth-service && npm run migrate -w services/scrum-service && npm run migrate -w services/notification-service",
+    "seed": "npm run seed -w services/auth-service && npm run seed -w services/scrum-service",
+    "dev:cms": "npm run dev -w apps/cms"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

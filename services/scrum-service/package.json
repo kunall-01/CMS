@@ -1,0 +1,25 @@
+{
+  "name": "@standup/scrum-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "seed": "tsx src/scripts/seed.ts"
+  },
+  "dependencies": {
+    "@standup/shared": "*",
+    "@hono/node-server": "^2.1.11",
+    "hono": "~4.13.26",
+    "zod": "^4.6.7",
+    "@hono/zod-openapi": "^1.6.4",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.41.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}
