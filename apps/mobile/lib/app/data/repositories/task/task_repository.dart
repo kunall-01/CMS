@@ -19,7 +19,7 @@ class TaskRepository {
       ApiEndpoints.taskStatus(taskId),
       body: {
         'status': status.value,
-        if (blockedReason != null) 'blockedReason': blockedReason,
+        'blockedReason': ?blockedReason,
       },
     );
     return TaskModel.fromJson(data['task'] as Map<String, dynamic>);

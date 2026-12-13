@@ -209,10 +209,11 @@ OpenAPI specs are served read-only through the gateway at `/docs/{auth,scrum,not
   and `GOOGLE_SERVER_CLIENT_ID`.
 - google_sign_in v7 API: `GoogleSignIn.instance.initialize(serverClientId)`, then
   `authenticate()`, then `account.authentication.idToken`.
-- **Not yet verified.** Flutter wasn't installed on the machine that wrote this, so
-  `flutter analyze` was never run locally. The CI job runs it. If you have Flutter, run
-  `flutter create . --platforms=android,ios --project-name standup_mobile`, then
-  `cp .env.example .env`, `flutter pub get`, `flutter analyze`, and fix whatever it reports.
+- **Analyzed, not run.** `flutter analyze` passes with no issues (Flutter 3.44, run in the
+  `ghcr.io/cirruslabs/flutter:stable` Docker image). The app hasn't been run on a device or
+  emulator yet. To run it: `flutter create . --platforms=android,ios --project-name standup_mobile`,
+  then `cp .env.example .env`, `flutter pub get`, `flutter run`.
+- `flutter analyze` fails on lint infos too, so CI goes red on any info. Keep it at zero issues.
 
 ## Running and checking
 
@@ -251,7 +252,7 @@ the code.
 
 ## Still open
 
-- Run `flutter analyze` and test the mobile app on a device or emulator (see above).
+- Run the mobile app on a device or emulator (see above).
 - Confirm the GitHub Actions CI run is green.
 - Record the demo video (5 minutes or less).
 - Optional: real Google OAuth credentials for a Google sign-in demo.
